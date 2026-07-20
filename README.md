@@ -8,9 +8,11 @@ español sobre Linux moderno, y de su primer libro.
 ```
 index.html            Página completa (una sola página, scroll simple)
 css/styles.css        Estilos (mobile-first, paleta negro/blanco/naranja)
+js/main.js            Efectos progresivos (tipeo de terminal, apariciones
+                      al hacer scroll, respaldo de embeds de Payhip)
 assets/
   logo.svg            Isotipo estándar (pie de página, favicon)
-  logo-libro.svg      Variante de lanzamiento con libro (hero)
+  logo-libro.svg      Variante con libro (apertura)
   og-image.png        Imagen para compartir en redes (1200×630)
   apple-touch-icon.png
 LICENSE
@@ -18,7 +20,8 @@ LICENSE
 
 Sin build step, sin backend, sin dependencias: se despliega tal cual en
 GitHub Pages. El único script externo es el de los embeds de Payhip
-(cargado una sola vez, con `defer`).
+(cargado una sola vez, con `defer`). Los efectos son JS vanilla y
+respetan `prefers-reduced-motion`; sin JS la página se ve completa.
 
 ## Cómo desplegar en GitHub Pages
 
@@ -34,6 +37,9 @@ GitHub Pages. El único script externo es el de los embeds de Payhip
 - **Capturas del interior**: en `index.html`, sección `#vista-previa`,
   reemplazar los tres bloques marcados con
   `<!-- reemplazar con captura de página X -->` por `<img>` reales.
+- **Portada del libro**: en la misma sección hay una portada provisional
+  dibujada en CSS (`.book-cover`); reemplazarla por la imagen real de la
+  portada (conserva su propia paleta — es imagen de producto).
 - **Instagram**: en el pie de página hay un enlace comentado; descomentar
   y poner el usuario real.
 - **Analítica (opcional)**: en el `<head>` hay un snippet de Plausible

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>El Pingüino Moderno — Linux moderno en español, desde cero</title>
-  <meta name="description" content="El Pingüino Moderno es un proyecto educativo en español sobre Linux moderno. Su primer libro te lleva desde la instalación hasta un dominio profesional del sistema, sin dar nada por sabido.">
+  <meta name="description" content="El Pingüino Moderno es un proyecto educativo en español sobre Linux moderno. Un libro que te lleva desde la instalación hasta un dominio profesional del sistema, sin dar nada por sabido.">
 
   <!-- Open Graph / redes sociales -->
   <meta property="og:type" content="website">
@@ -17,10 +17,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <!-- Tipografía de titulares (geométrica, coherente con el isotipo) -->
+  <!-- Tipografías: display geométrica para titulares, monoespaciada para comandos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 
@@ -30,75 +30,179 @@
 </head>
 <body>
 
-  <!-- ============ 1. HERO ============ -->
+  <!-- ============ 1. APERTURA — LA IDEA (sin CTA de compra) ============ -->
   <header class="hero">
     <div class="hero-inner">
-      <p class="hero-badge">Lanzamiento · primer libro de la serie</p>
       <img class="hero-logo" src="assets/logo-libro.svg" alt="Isotipo de El Pingüino Moderno: un pingüino con un símbolo de terminal en el vientre y un libro bajo el ala" width="512" height="512">
       <h1 class="wordmark">El Pingüino<br><span class="accent">Moderno</span><span class="cursor" aria-hidden="true">_</span></h1>
-      <p class="hero-tagline">
-        Presenta su primer libro: una guía en español para dominar un sistema
-        Linux moderno de forma profesional, desde cero y sin dar nada por sabido.
-        Una guía independiente sobre Omarchy, el escritorio basado en Arch Linux.
-      </p>
-      <div class="hero-actions">
-        <a class="cta" href="#comprar">Quiero el libro</a>
-        <a class="cta-secondary" href="#muestra">Lee 3 capítulos gratis</a>
-      </div>
+      <p class="hero-sub">// linux moderno, en español, desde cero</p>
     </div>
+    <a class="scroll-hint" href="#idea" aria-label="Bajar a la primera sección">▼</a>
   </header>
 
   <main>
 
-    <!-- ============ 2. POR QUÉ ESTE LIBRO ============ -->
-    <section class="section" id="por-que">
-      <p class="kicker">// el porqué</p>
-      <h2>Por qué este libro</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg>
-          </div>
-          <h3>Es pionero</h3>
+    <section class="section" id="idea">
+      <div class="reveal">
+        <p class="kicker">// la idea</p>
+        <h2>Por qué existe esto</h2>
+        <div class="prose">
           <p>
-            No existe otro libro con este enfoque en español. Si quieres
-            aprender un Linux moderno en tu idioma, sin traducciones a medias
-            ni tutoriales sueltos, este es el primero que lo hace de principio a fin.
+            Arch Linux tiene fama merecida de ser potente y confiable, pero
+            también de ser territorio casi exclusivo de quien ya sabe inglés
+            técnico y tiene tiempo para pelearse con la documentación. Omarchy
+            cambió la parte técnica —hizo que Arch funcionara bien desde el
+            primer arranque—, pero la barrera del idioma seguía intacta: casi
+            todo lo bueno sobre Omarchy está en inglés.
+          </p>
+          <p>
+            El Pingüino Moderno nace de una idea simple: un sistema operativo
+            robusto y gratuito no debería estar reservado para quien ya sabe
+            inglés o ya es programador. La meta es acercar Linux moderno a
+            cualquier persona hispanohablante con curiosidad —sin importar su
+            nivel técnico ni su situación económica—, y aportar desde Chile a
+            que el software libre se use más en nuestro país y en el resto de
+            Latinoamérica.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. EL PROBLEMA + TIP REAL Y GRATUITO ============ -->
+    <section class="section" id="problema">
+      <div class="reveal">
+        <p class="kicker">// el problema</p>
+        <h2>Casi todo asume que ya sabes</h2>
+        <div class="prose">
+          <p>
+            La mayoría de los recursos sobre Arch y Omarchy dan por hecho que
+            ya usas la terminal con soltura, que ya entiendes cómo está armado
+            Linux por dentro y que lees inglés técnico sin esfuerzo. Eso deja
+            afuera a mucha gente con curiosidad real.
+          </p>
+        </div>
+      </div>
+
+      <div class="tip reveal">
+        <h3 class="tip-title">Un tip real, gratis</h3>
+        <div class="prose">
+          <p>
+            Un bug real que casi nadie documenta: si tu teclado en español
+            «a veces» deja de escribir tildes y eñes correctamente después de
+            cambiar de tema o actualizar Omarchy, no es tu instalación — es un
+            comportamiento conocido del sistema. Y hay algo más raro todavía:
+            el teclado de la consola de texto y el del escritorio gráfico usan
+            nombres distintos. Corre esto ahora mismo:
+          </p>
+        </div>
+
+        <div class="terminal" id="tip-terminal">
+          <div class="term-bar">
+            <i></i><i></i><i></i>
+            <span class="term-title">cristian@arch: ~</span>
+          </div>
+          <div class="term-screen">
+            <div class="term-line term-prompt"><span class="p">$</span>&nbsp;<span class="typed">localectl status</span><span class="term-cursor" aria-hidden="true"></span></div>
+            <div class="term-out">
+              <div class="term-line">System Locale: <span class="val">LANG=es_CL.UTF-8</span></div>
+              <div class="term-line">    VC Keymap: <span class="hl">la-latin1</span></div>
+              <div class="term-line">   X11 Layout: <span class="hl">latam</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            Si ves <code>VC Keymap: la-latin1</code> y <code>X11 Layout:
+            latam</code>, no es un error — son dos capas separadas que casi
+            ningún tutorial explica.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. CÓMO SURGIÓ EL LIBRO ============ -->
+    <section class="section" id="apuntes">
+      <div class="reveal">
+        <p class="kicker">// de apuntes a libro</p>
+        <h2>De apuntes a libro</h2>
+        <div class="prose">
+          <p>
+            Tips como el de arriba fueron llenando un archivo de apuntes:
+            cosas que tuve que descubrir a mano porque ningún tutorial en
+            español las explicaba. En algún momento esos apuntes se ordenaron,
+            crecieron y se convirtieron en un libro. Lo que acabas de leer es
+            representativo de cómo está escrito todo: primero qué está pasando
+            y por qué, después el comando.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. QUÉ VAS A ENCONTRAR EN EL LIBRO ============ -->
+    <section class="section" id="libro">
+      <div class="reveal">
+        <p class="kicker">// el contenido</p>
+        <h2>Qué vas a encontrar en el libro</h2>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/><path d="M9 8h6"/></svg>
+          </div>
+          <h3>En español, porque no había</h3>
+          <p>
+            No encontré nada así en nuestro idioma, así que lo escribí:
+            una guía completa, de la instalación al uso diario, pensada
+            desde cero en español — no traducida.
           </p>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/><path d="M9.5 19h5"/><path d="M10.5 22h3"/></svg>
           </div>
           <h3>Concepto antes que comando</h3>
           <p>
-            Cada herramienta se explica por qué existe y cuándo conviene usarla,
-            no solo qué comando copiar. Cuando termines, no habrás memorizado
-            recetas: entenderás el sistema.
+            Cada herramienta se explica por qué existe y cuándo conviene
+            usarla, no solo qué comando copiar. La idea es que entiendas el
+            sistema, no que memorices recetas.
           </p>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
           </div>
           <h3>Manual vivo</h3>
           <p>
-            El libro se actualiza cuando el sistema que enseña cambia, y esas
-            actualizaciones son gratis para quien ya compró. Tu copia nunca se
-            queda obsoleta.
+            Cuando el sistema cambia algo importante, el libro se actualiza
+            y la nueva versión es gratis para quien ya lo compró, con un
+            changelog de lo que cambió.
           </p>
         </article>
       </div>
     </section>
 
-    <!-- ============ 3. VISTA PREVIA DEL INTERIOR ============ -->
+    <!-- ============ 5. UN VISTAZO AL INTERIOR ============ -->
     <section class="section" id="vista-previa">
-      <p class="kicker">// interior</p>
-      <h2>Un vistazo al interior</h2>
-      <p class="section-intro">Así se ve el libro por dentro: explicaciones claras, terminal real y cero relleno.</p>
+      <div class="reveal">
+        <p class="kicker">// interior</p>
+        <h2>Un vistazo al interior</h2>
+        <p class="section-intro">La portada tiene su propia paleta; por dentro, explicaciones claras, terminal real y cero relleno.</p>
+      </div>
+
+      <!-- reemplazar con la portada real del libro (imagen de producto; conserva su propia paleta azul/morada) -->
+      <figure class="cover-figure reveal">
+        <div class="book-cover" aria-hidden="true">
+          <span class="cover-title">El Pingüino<br>Moderno</span>
+          <span class="cover-rule"></span>
+          <span class="cover-sub">Guía de Linux moderno<br>en español</span>
+        </div>
+        <figcaption>Portada del libro (imagen provisional)</figcaption>
+      </figure>
+
       <div class="previews">
         <!-- reemplazar con captura de página X -->
-        <figure class="preview-card">
+        <figure class="preview-card reveal">
           <div class="mock" aria-hidden="true">
             <div class="mock-page">
               <span class="skel skel-title"></span>
@@ -115,7 +219,7 @@
           <figcaption>Instalación paso a paso</figcaption>
         </figure>
         <!-- reemplazar con captura de página X -->
-        <figure class="preview-card">
+        <figure class="preview-card reveal">
           <div class="mock" aria-hidden="true">
             <div class="mock-map">
               <div class="map-node root">/</div>
@@ -133,11 +237,11 @@
           <figcaption>Mapa mental del sistema</figcaption>
         </figure>
         <!-- reemplazar con captura de página X -->
-        <figure class="preview-card">
+        <figure class="preview-card reveal">
           <div class="mock" aria-hidden="true">
             <div class="mock-terminal">
               <div class="term-bar"><i></i><i></i><i></i></div>
-              <pre class="term-body"><span class="p">$</span> sudo pacman -Syu
+              <pre class="term-mini"><span class="p">$</span> sudo pacman -Syu
 <span class="c">:: sincronizando bases de datos…</span>
 <span class="p">$</span> systemctl status
 <span class="ok">● activo (running)</span></pre>
@@ -148,45 +252,47 @@
       </div>
     </section>
 
-    <!-- ============ 4. MUESTRA GRATUITA ============ -->
+    <!-- ============ 6. LEE GRATIS PRIMERO ============ -->
     <section class="section" id="muestra">
-      <p class="kicker">// gratis</p>
-      <h2>Lee los primeros 3 capítulos gratis</h2>
-      <p class="section-intro">
-        Instalación completa, mapa mental del sistema y organización de
-        archivos. Sin resúmenes ni versiones recortadas: es el contenido real
-        del libro, para que decidas con el producto en la mano.
-      </p>
-      <div class="embed-wrap">
+      <div class="reveal">
+        <p class="kicker">// gratis</p>
+        <h2>Pruébalo antes de decidir</h2>
+        <p class="section-intro">
+          Los primeros tres capítulos están disponibles gratis: la instalación
+          completa, el mapa mental del sistema y la organización de archivos.
+          Es el contenido real del libro, no un resumen — así decides con el
+          producto en la mano.
+        </p>
+      </div>
+      <div class="embed-wrap reveal">
         <div class="payhip-embed-page" data-key="uC7D3"></div>
       </div>
     </section>
 
-    <!-- ============ 5. PRECIO Y CUPÓN DE LANZAMIENTO ============ -->
+    <!-- ============ 7. SI QUIERES EL LIBRO COMPLETO ============ -->
     <section class="section section-buy" id="comprar">
-      <div class="buy-panel">
-        <p class="kicker">// consíguelo</p>
-        <h2>Consigue el libro completo</h2>
+      <div class="buy-panel reveal">
+        <p class="kicker">// el libro completo</p>
+        <h2>Si quieres el libro completo</h2>
         <p class="section-intro">
-          PDF sin DRM, con todas las actualizaciones futuras incluidas.
-          El precio base aparece en la ficha de compra.
+          PDF sin DRM, tuyo para siempre, con todas las actualizaciones
+          futuras incluidas. El precio aparece en la ficha de compra. Y por
+          si te sirve: hay un cupón de lanzamiento, <code>LANZAMIENTO</code>,
+          con un 33% de descuento.
         </p>
-        <div class="coupon" role="note">
-          <p class="coupon-label">Cupón de lanzamiento</p>
-          <p class="coupon-code">LANZAMIENTO</p>
-          <p class="coupon-detail">33% de descuento al aplicarlo en el pago, por tiempo limitado.</p>
-        </div>
         <div class="embed-wrap">
           <div class="payhip-embed-page" data-key="cjadW"></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 6. FAQ ============ -->
+    <!-- ============ 8. FAQ ============ -->
     <section class="section" id="faq">
-      <p class="kicker">// dudas</p>
-      <h2>Preguntas frecuentes</h2>
-      <div class="faq-list">
+      <div class="reveal">
+        <p class="kicker">// dudas</p>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list reveal">
         <details open>
           <summary>¿Sirve si nunca he usado Linux?</summary>
           <p>Sí: el libro no asume nada y empieza desde la instalación. Solo necesitas ganas de aprender con las manos.</p>
@@ -210,22 +316,25 @@
       </div>
     </section>
 
-    <!-- ============ 7. SOBRE EL AUTOR ============ -->
+    <!-- ============ 9. SOBRE EL AUTOR ============ -->
     <section class="section" id="autor">
-      <p class="kicker">// quién escribe</p>
-      <h2>Sobre el autor</h2>
-      <div class="author-card">
-        <p class="author-bio">
-          Cristian Cortés estudia Ingeniería en Informática y escribió el libro
-          que le habría gustado tener al llegar a Arch: sin nada dado por sabido
-          y en español. Mantiene la guía al día con cada versión del sistema.
-        </p>
+      <div class="reveal">
+        <p class="kicker">// quién escribe</p>
+        <h2>Sobre el autor</h2>
+        <div class="author-card">
+          <p class="author-bio">
+            Soy Cristian Cortés, estudio Ingeniería en Informática y escribí
+            el libro que me habría gustado tener al llegar a Arch: sin nada
+            dado por sabido y en español. Mantengo la guía al día con cada
+            versión del sistema.
+          </p>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ============ 8. PIE DE PÁGINA ============ -->
+  <!-- ============ 10. PIE DE PÁGINA ============ -->
   <footer class="footer">
     <img class="footer-logo" src="assets/logo.svg" alt="El Pingüino Moderno" width="96" height="96">
     <p class="footer-brand">El Pingüino Moderno</p>
@@ -244,28 +353,7 @@
 
   <!-- Payhip: un único script para ambos embeds -->
   <script type="text/javascript" src="https://payhip.com/embed-page.js?v=24u68985" defer></script>
-
-  <!-- Respaldo: si el script de Payhip no carga (bloqueadores, red), se muestra
-       un enlace directo a la ficha del producto en vez de un hueco vacío. -->
-  <script>
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        document.querySelectorAll('.payhip-embed-page').forEach(function (div) {
-          if (div.childElementCount === 0) {
-            var a = document.createElement('a');
-            a.className = 'payhip-fallback';
-            a.href = 'https://payhip.com/b/' + div.dataset.key;
-            a.target = '_blank';
-            a.rel = 'noopener';
-            a.textContent = div.dataset.key === 'cjadW'
-              ? 'Comprar el libro en Payhip →'
-              : 'Descargar la muestra gratis en Payhip →';
-            div.appendChild(a);
-          }
-        });
-      }, 4000);
-    });
-  </script>
+  <script src="js/main.js" defer></script>
 
 </body>
 </html>
