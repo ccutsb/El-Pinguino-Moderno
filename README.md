@@ -53,6 +53,9 @@ con embed (`libro.html`, `muestra.html`), una única vez por página.
   bloque `.book-cover` (marcado con comentario) por la imagen real.
 - **Capturas del interior**: mismos marcadores
   `<!-- reemplazar con captura de página X -->` en `src/pages/libro.html`.
+- **Fotografía del autor**: en `src/pages/sobre.html` hay un marco
+  placeholder; reemplazarlo por la foto real (comentario con el snippet
+  `<img class="autor-foto-img" ...>` listo para usar).
 - **Instagram**: enlace comentado en `src/partials/footer.html`.
 - **Analítica (opcional)**: snippet de Plausible comentado en
   `src/layout.html`.
