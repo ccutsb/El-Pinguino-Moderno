@@ -1,5 +1,5 @@
-/* El Pingüino Moderno — efectos progresivos.
-   Todo es mejora sobre una página que funciona sin JS:
+/* El Pingüino Moderno — comportamiento compartido de las 5 páginas.
+   Todo es mejora progresiva sobre páginas que funcionan sin JS:
    - Sin JS: el contenido completo es visible (incluida la salida de la terminal).
    - Con prefers-reduced-motion: no se anima nada.
    - Si Payhip no carga: cada embed muestra un enlace directo a su ficha. */
@@ -7,7 +7,37 @@
 (function () {
   'use strict';
 
-  /* Respaldo para los embeds de Payhip (siempre activo) */
+  /* ---- Menú móvil (hamburguesa) ---- */
+  var burger = document.getElementById('nav-burger');
+  var menu = document.getElementById('nav-menu');
+
+  if (burger && menu) {
+    var closeMenu = function () {
+      document.body.classList.remove('menu-open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Abrir menú');
+    };
+
+    burger.addEventListener('click', function () {
+      var open = document.body.classList.toggle('menu-open');
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    });
+
+    menu.addEventListener('click', function (event) {
+      if (event.target.closest('a')) closeMenu();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    window.matchMedia('(min-width: 880px)').addEventListener('change', function (mq) {
+      if (mq.matches) closeMenu();
+    });
+  }
+
+  /* ---- Respaldo para los embeds de Payhip ---- */
   window.addEventListener('load', function () {
     setTimeout(function () {
       document.querySelectorAll('.payhip-embed-page').forEach(function (div) {
@@ -33,7 +63,7 @@
      así, sin JS (o con movimiento reducido) nada queda invisible. */
   document.documentElement.classList.add('fx');
 
-  /* Aparición suave de secciones al entrar en viewport */
+  /* Aparición suave al entrar en viewport */
   var revealObs = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
@@ -47,7 +77,7 @@
     revealObs.observe(el);
   });
 
-  /* Terminal del tip: tipea el comando y "ejecuta" la salida al verse */
+  /* Terminal del tip (solo en Inicio): tipea el comando y "ejecuta" la salida */
   var term = document.getElementById('tip-terminal');
   if (!term) return;
 

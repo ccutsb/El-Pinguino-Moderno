@@ -1,22 +1,29 @@
-/* El Pingüino Moderno — hoja de estilos v3 "terminal futurista"
-   Mobile-first. Paleta de la página: negro / naranja / blanco (la del
-   isotipo). La portada del libro conserva su propia paleta como imagen
-   de producto, sin teñir el resto del sitio. */
+/* El Pingüino Moderno — hoja de estilos v4 "terminal + gradiente vibrante"
+   Mobile-first. Paleta del sitio: azul-negro profundo con gradiente
+   violeta → cian → esmeralda como acento (el verde es el acento
+   principal de interacción). El logo y la portada del libro conservan
+   sus propios colores: son piezas de identidad/producto, no se tiñen. */
 
 :root {
-  --bg: #050505;
-  --bg-raised: #101010;
-  --bg-card: #121212;
-  --border: #232323;
-  --border-soft: #1a1a1a;
-  --text: #f4f4f2;
-  --text-mid: #d6d6d2;
-  --text-dim: #a3a39f;
-  --accent: #F97316;
-  --accent-bright: #fb8c33;
-  --accent-soft: rgba(249, 115, 22, 0.12);
-  --accent-line: rgba(249, 115, 22, 0.35);
+  --bg: #0a0c14;
+  --bg-soft: #0f1220;
+  --bg-card: #121628;
+  --border: #232a40;
+  --border-soft: #1a2033;
+  --text: #eef0f8;
+  --text-mid: #c9cede;
+  --text-dim: #98a1ba;
+  --violet: #a78bfa;
+  --purple: #8b5cf6;
+  --cyan: #22d3ee;
+  --green: #34d399;
+  --lime: #a3e635;
+  --green-soft: rgba(52, 211, 153, 0.12);
+  --green-line: rgba(52, 211, 153, 0.4);
+  --violet-line: rgba(139, 92, 246, 0.4);
+  --grad-brand: linear-gradient(90deg, var(--purple), var(--cyan), var(--green));
   --radius: 16px;
+  --nav-h: 64px;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
   --font-display: "Space Grotesk", var(--font-body);
@@ -41,20 +48,20 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  padding-top: var(--nav-h);
 }
 
-/* Scanlines CRT muy sutiles sobre toda la página (estáticas, no animadas) */
-body::after {
+/* Resplandores de gradiente fijos, muy difusos, en toda la página */
+body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: -1;
   pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.016) 0 1px,
-    transparent 1px 3px
-  );
+  background:
+    radial-gradient(48rem 30rem at 12% -6%, rgba(139, 92, 246, 0.16), transparent 65%),
+    radial-gradient(40rem 26rem at 98% 12%, rgba(34, 211, 238, 0.09), transparent 65%),
+    radial-gradient(52rem 32rem at 75% 108%, rgba(52, 211, 153, 0.12), transparent 65%);
 }
 
 h1, h2, h3 {
@@ -69,23 +76,172 @@ img {
   height: auto;
 }
 
-section, .hero {
-  scroll-margin-top: 1rem;
+section {
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
-.accent {
-  color: var(--accent);
+.grad {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 code {
   font-family: var(--font-mono);
   font-size: 0.9em;
-  color: var(--accent-bright);
-  background: #171310;
-  border: 1px solid #2b2118;
+  color: var(--lime);
+  background: #131a14;
+  border: 1px solid #24331f;
   border-radius: 6px;
   padding: 0.1em 0.4em;
   white-space: nowrap;
+}
+
+/* ============ Barra de navegación ============ */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* El blur va en un pseudo-elemento: un backdrop-filter directamente en .nav
+   la convertiría en containing block y rompería el panel fijo del menú móvil. */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(10, 12, 20, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nav-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  gap: 1rem;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.nav-brand img {
+  display: block;
+}
+
+.nav-burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.nav-burger span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+body.menu-open .nav-burger span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+body.menu-open .nav-burger span:nth-child(2) {
+  opacity: 0;
+}
+body.menu-open .nav-burger span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Menú móvil: panel bajo la barra */
+.nav-menu {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem;
+  background: #0b0d16;
+  overflow-y: auto;
+}
+
+body.menu-open .nav-menu {
+  display: flex;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--text-mid);
+  text-decoration: none;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background: var(--bg-card);
+}
+
+.nav-link.is-active {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.nav-cta {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+  color: #071018;
+  background: var(--grad-brand);
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 24px rgba(52, 211, 153, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 32px rgba(52, 211, 153, 0.4);
 }
 
 /* ============ Efectos de aparición (solo con JS y sin reduced-motion) ============ */
@@ -101,7 +257,7 @@ html.fx .reveal.in {
   transform: none;
 }
 
-/* ============ 1. Apertura ============ */
+/* ============ Hero de Inicio ============ */
 
 .hero {
   position: relative;
@@ -109,8 +265,8 @@ html.fx .reveal.in {
   align-items: center;
   justify-content: center;
   text-align: center;
-  min-height: 82svh;
-  padding: 4rem 1.5rem 5rem;
+  min-height: calc(88svh - var(--nav-h));
+  padding: 3.5rem 1.5rem 5rem;
   overflow: hidden;
   isolation: isolate;
 }
@@ -122,21 +278,22 @@ html.fx .reveal.in {
   inset: 0;
   z-index: -2;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 44px 44px;
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 75%);
   mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 75%);
 }
 
-/* Resplandor naranja tras el isotipo */
+/* Resplandor de gradiente tras el isotipo */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse 46% 36% at 50% 40%,
-              rgba(249, 115, 22, 0.16), transparent 70%);
+  background:
+    radial-gradient(ellipse 40% 32% at 42% 38%, rgba(139, 92, 246, 0.2), transparent 70%),
+    radial-gradient(ellipse 40% 32% at 58% 44%, rgba(52, 211, 153, 0.14), transparent 70%);
 }
 
 .hero-inner {
@@ -147,10 +304,10 @@ html.fx .reveal.in {
 }
 
 .hero-logo {
-  width: min(60vw, 280px);
+  width: min(56vw, 260px);
   height: auto;
   margin-bottom: 1.75rem;
-  filter: drop-shadow(0 0 60px rgba(249, 115, 22, 0.22));
+  filter: drop-shadow(0 0 60px rgba(139, 92, 246, 0.3));
 }
 
 @keyframes hero-in {
@@ -160,14 +317,14 @@ html.fx .reveal.in {
 
 .hero-logo { animation: hero-in 0.9s ease both; }
 .wordmark  { animation: hero-in 0.9s ease 0.15s both; }
-.hero-sub  { animation: hero-in 0.9s ease 0.3s both; }
+.hero .hero-sub { animation: hero-in 0.9s ease 0.3s both; }
 
 .wordmark {
   font-size: clamp(2.7rem, 11vw, 4.4rem);
 }
 
 .cursor {
-  color: var(--accent);
+  color: var(--green);
   animation: blink 1.1s steps(1) infinite;
 }
 
@@ -189,7 +346,7 @@ html.fx .reveal.in {
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  color: var(--accent);
+  color: var(--green);
   text-decoration: none;
   font-size: 1rem;
   opacity: 0.85;
@@ -201,12 +358,44 @@ html.fx .reveal.in {
   50%      { transform: translate(-50%, 6px); }
 }
 
+/* ============ Cabeceras de páginas interiores ============ */
+
+.page-hero {
+  position: relative;
+  text-align: center;
+  padding: 4rem 1.5rem 2.5rem;
+  overflow: hidden;
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 55% 70% at 50% 0%,
+              rgba(139, 92, 246, 0.14), transparent 70%);
+}
+
+.page-hero h1 {
+  font-size: clamp(2.1rem, 8vw, 3.2rem);
+}
+
+.page-hero .hero-sub {
+  margin-top: 0.8rem;
+}
+
+.page-hero-logo {
+  width: min(38vw, 150px);
+  margin-bottom: 1.25rem;
+  filter: drop-shadow(0 0 40px rgba(139, 92, 246, 0.3));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cursor,
-  .scroll-hint {
-    animation: none;
-  }
-  .hero-logo, .wordmark, .hero-sub {
+  .scroll-hint,
+  .hero-logo,
+  .wordmark,
+  .hero .hero-sub {
     animation: none;
   }
   html {
@@ -219,7 +408,10 @@ html.fx .reveal.in {
 .section {
   max-width: 66rem;
   margin: 0 auto;
-  padding: 4rem 1.5rem;
+  padding: 3.5rem 1.5rem;
+}
+
+.section + .section {
   border-top: 1px solid var(--border-soft);
 }
 
@@ -228,7 +420,7 @@ html.fx .reveal.in {
   font-size: 0.8rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--green);
   margin-bottom: 0.7rem;
 }
 
@@ -247,7 +439,8 @@ html.fx .reveal.in {
   max-width: 42rem;
 }
 
-.prose p {
+.prose p,
+.prose-solo {
   color: var(--text-mid);
   font-size: 1.1rem;
   line-height: 1.8;
@@ -262,7 +455,7 @@ html.fx .reveal.in {
 
 .tip {
   margin-top: 2.8rem;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--green);
   padding-left: 1.25rem;
 }
 
@@ -274,12 +467,12 @@ html.fx .reveal.in {
 .terminal {
   max-width: 42rem;
   margin: 1.6rem 0;
-  background: #0b0b0b;
+  background: #0a0f18;
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55),
-              0 0 40px rgba(249, 115, 22, 0.06);
+              0 0 40px rgba(52, 211, 153, 0.07);
 }
 
 .term-bar {
@@ -287,7 +480,7 @@ html.fx .reveal.in {
   align-items: center;
   gap: 6px;
   padding: 0.6rem 0.9rem;
-  background: #161616;
+  background: #121828;
   border-bottom: 1px solid var(--border);
 }
 
@@ -295,11 +488,11 @@ html.fx .reveal.in {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #333;
+  background: #2c3450;
 }
 
 .term-bar i:first-child {
-  background: var(--accent);
+  background: var(--green);
 }
 
 .term-title {
@@ -320,20 +513,20 @@ html.fx .reveal.in {
 
 .term-line {
   white-space: pre;
-  color: #d8d8d4;
+  color: #d5dae8;
 }
 
 .term-line .p {
-  color: var(--accent);
+  color: var(--green);
   font-weight: 700;
 }
 
 .term-line .val {
-  color: #e8e8e4;
+  color: #67e8f9;
 }
 
 .term-line .hl {
-  color: var(--accent-bright);
+  color: var(--lime);
   font-weight: 700;
 }
 
@@ -343,7 +536,7 @@ html.fx .reveal.in {
   height: 1.05em;
   margin-left: 2px;
   vertical-align: text-bottom;
-  background: var(--accent);
+  background: var(--green);
   animation: blink 1.1s steps(1) infinite;
 }
 
@@ -363,7 +556,38 @@ html.fx #tip-terminal .term-out .term-line.in {
   transform: none;
 }
 
-/* ---- Tarjetas (qué vas a encontrar) ---- */
+/* ---- Transición hacia El Libro (Inicio) ---- */
+
+.next-card {
+  max-width: 42rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 0%, rgba(139, 92, 246, 0.1), transparent 60%),
+    var(--bg-card);
+  padding: 2rem 1.6rem;
+}
+
+.next-card .prose-solo {
+  margin-bottom: 1.2rem;
+}
+
+.next-link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--green);
+  text-decoration: none;
+  border-bottom: 2px solid var(--green-line);
+  padding-bottom: 2px;
+  transition: border-color 0.15s ease;
+}
+
+.next-link:hover {
+  border-color: var(--green);
+}
+
+/* ---- Tarjetas ---- */
 
 .cards {
   display: grid;
@@ -372,7 +596,7 @@ html.fx #tip-terminal .term-out .term-line.in {
 }
 
 .card {
-  background: linear-gradient(180deg, #161616, var(--bg-card) 45%);
+  background: linear-gradient(180deg, #171c30, var(--bg-card) 45%);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.9rem 1.6rem;
@@ -381,7 +605,7 @@ html.fx #tip-terminal .term-out .term-line.in {
 
 .card:hover {
   transform: translateY(-4px);
-  border-color: var(--accent-line);
+  border-color: var(--green-line);
 }
 
 .card-icon {
@@ -389,9 +613,9 @@ html.fx #tip-terminal .term-out .term-line.in {
   height: 52px;
   display: grid;
   place-items: center;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
+  color: var(--green);
+  background: var(--green-soft);
+  border: 1px solid var(--green-line);
   border-radius: 14px;
   margin-bottom: 1.2rem;
 }
@@ -485,8 +709,8 @@ html.fx #tip-terminal .term-out .term-line.in {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background:
-    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(249, 115, 22, 0.06), transparent 60%),
-    var(--bg-raised);
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(52, 211, 153, 0.06), transparent 60%),
+    var(--bg-soft);
   padding: 1.25rem;
   display: flex;
   align-items: center;
@@ -496,14 +720,14 @@ html.fx #tip-terminal .term-out .term-line.in {
 }
 
 .preview-card:hover .mock {
-  border-color: var(--accent-line);
+  border-color: var(--green-line);
 }
 
 /* Mockup: página del libro (esqueleto) */
 .mock-page {
   width: 100%;
   height: 100%;
-  background: #f4f4f2;
+  background: #f6f6f4;
   border-radius: 8px;
   padding: 1.1rem 1rem;
   display: flex;
@@ -516,13 +740,13 @@ html.fx #tip-terminal .term-out .term-line.in {
   display: block;
   height: 7px;
   border-radius: 4px;
-  background: #d4d4d0;
+  background: #d6d6d2;
 }
 
 .skel-title {
   height: 14px;
   width: 65%;
-  background: #F97316;
+  background: #7c3aed;
   margin-bottom: 0.35rem;
 }
 
@@ -566,16 +790,16 @@ html.fx #tip-terminal .term-out .term-line.in {
 }
 
 .map-node.root {
-  color: var(--accent);
-  border-color: var(--accent-line);
-  background: var(--accent-soft);
+  color: var(--green);
+  border-color: var(--green-line);
+  background: var(--green-soft);
   font-weight: 700;
   padding: 0.4rem 1.1rem;
 }
 
 .map-node.accent {
-  border-color: var(--accent-line);
-  color: var(--accent);
+  border-color: var(--green-line);
+  color: var(--green);
 }
 
 .map-node.small {
@@ -586,7 +810,7 @@ html.fx #tip-terminal .term-out .term-line.in {
 /* Mockup: mini terminal */
 .mock-terminal {
   width: 100%;
-  background: #0c0c0c;
+  background: #0a0f18;
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
@@ -598,20 +822,20 @@ html.fx #tip-terminal .term-out .term-line.in {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.9;
-  color: #d8d8d4;
+  color: #d5dae8;
   padding: 0.9rem 1rem 1.1rem;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
-.term-mini .p { color: var(--accent); font-weight: 700; }
-.term-mini .c { color: #8a8a86; }
-.term-mini .ok { color: #4ade80; }
+.term-mini .p { color: var(--green); font-weight: 700; }
+.term-mini .c { color: #8b93ab; }
+.term-mini .ok { color: var(--lime); }
 
 /* ---- Embeds de Payhip ---- */
 
 .embed-wrap {
-  background: var(--bg-raised);
+  background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.9rem;
@@ -624,7 +848,7 @@ html.fx #tip-terminal .term-out .term-line.in {
 
 .payhip-fallback {
   display: inline-block;
-  color: var(--accent);
+  color: var(--green);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -639,12 +863,13 @@ html.fx #tip-terminal .term-out .term-line.in {
 }
 
 .buy-panel {
-  border: 1px solid var(--accent-line);
+  position: relative;
+  border: 1px solid transparent;
   border-radius: 22px;
   background:
-    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(249, 115, 22, 0.1), transparent 65%),
-    var(--bg-raised);
-  box-shadow: 0 0 60px rgba(249, 115, 22, 0.06);
+    linear-gradient(var(--bg-soft), var(--bg-soft)) padding-box,
+    linear-gradient(120deg, rgba(139, 92, 246, 0.55), rgba(34, 211, 238, 0.45), rgba(52, 211, 153, 0.55)) border-box;
+  box-shadow: 0 0 60px rgba(52, 211, 153, 0.07);
   padding: 2.5rem 1.5rem;
 }
 
@@ -660,7 +885,7 @@ html.fx #tip-terminal .term-out .term-line.in {
 }
 
 .faq-list details[open] {
-  border-color: var(--accent-line);
+  border-color: var(--green-line);
 }
 
 .faq-list summary {
@@ -681,7 +906,7 @@ html.fx #tip-terminal .term-out .term-line.in {
 .faq-list summary::before {
   content: ">";
   font-family: var(--font-mono);
-  color: var(--accent);
+  color: var(--green);
   font-weight: 700;
   transition: transform 0.2s ease;
 }
@@ -699,7 +924,7 @@ html.fx #tip-terminal .term-out .term-line.in {
 /* ---- Autor ---- */
 
 .author-card {
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--green);
   background: var(--bg-card);
   border-radius: 0 var(--radius) var(--radius) 0;
   padding: 1.6rem 1.6rem;
@@ -719,6 +944,7 @@ html.fx #tip-terminal .term-out .term-line.in {
   border-top: 1px solid var(--border-soft);
   text-align: center;
   padding: 3.5rem 1.5rem 2.5rem;
+  margin-top: 3rem;
 }
 
 .footer::before {
@@ -729,7 +955,8 @@ html.fx #tip-terminal .term-out .term-line.in {
   transform: translateX(-50%);
   width: min(70%, 26rem);
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background: var(--grad-brand);
+  opacity: 0.7;
 }
 
 .footer-logo {
@@ -746,7 +973,7 @@ html.fx #tip-terminal .term-out .term-line.in {
 
 .footer-instagram {
   display: inline-block;
-  color: var(--accent);
+  color: var(--green);
   margin-bottom: 1.5rem;
 }
 
@@ -764,6 +991,35 @@ html.fx #tip-terminal .term-out .term-line.in {
 
 /* ============ Escritorio ============ */
 
+@media (min-width: 880px) {
+  .nav-burger {
+    display: none;
+  }
+
+  .nav-menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .nav-link {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .nav-cta {
+    margin-top: 0;
+    margin-left: 0.6rem;
+    padding: 0.55rem 1.2rem;
+    font-size: 0.95rem;
+  }
+}
+
 @media (min-width: 720px) {
   .cards {
     grid-template-columns: repeat(3, 1fr);
@@ -774,7 +1030,7 @@ html.fx #tip-terminal .term-out .term-line.in {
   }
 
   .section {
-    padding: 5rem 2rem;
+    padding: 4.5rem 2rem;
   }
 
   .section-buy {
@@ -792,5 +1048,9 @@ html.fx #tip-terminal .term-out .term-line.in {
 
   .author-card {
     padding: 2rem 2.2rem;
+  }
+
+  .page-hero {
+    padding-top: 5rem;
   }
 }

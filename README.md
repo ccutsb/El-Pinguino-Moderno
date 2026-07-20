@@ -1,50 +1,63 @@
-# El Pingüino Moderno — Landing
+# El Pingüino Moderno — Sitio
 
-Landing page estática de **El Pingüino Moderno**, proyecto educativo en
-español sobre Linux moderno, y de su primer libro.
+Sitio estático multi-página de **El Pingüino Moderno**, proyecto educativo
+en español sobre Linux moderno, y de su libro.
 
 ## Estructura
 
 ```
-index.html            Página completa (una sola página, scroll simple)
-css/styles.css        Estilos (mobile-first, paleta negro/blanco/naranja)
-js/main.js            Efectos progresivos (tipeo de terminal, apariciones
-                      al hacer scroll, respaldo de embeds de Payhip)
+index.html            Inicio (apertura + tip de la terminal)      ┐
+libro.html            El Libro (contenido, interior, compra)      │ generados
+muestra.html          Muestra gratis (embed de Payhip)            │ por
+sobre.html            Sobre el proyecto y el autor                │ build.js
+faq.html              Preguntas frecuentes                        ┘
+build.js              Build mínimo en Node, sin dependencias
+src/
+  layout.html         Plantilla compartida (head, scripts)
+  partials/nav.html   Barra de navegación (única fuente)
+  partials/footer.html
+  pages/*.html        Contenido de cada página + metadatos
+css/styles.css        Estilos (mobile-first, paleta violeta/cian/esmeralda)
+js/main.js            Menú móvil, tipeo de terminal, reveals, respaldo Payhip
 assets/
-  logo.svg            Isotipo estándar (pie de página, favicon)
-  logo-libro.svg      Variante con libro (apertura)
-  og-image.png        Imagen para compartir en redes (1200×630)
+  logo.svg            Isotipo estándar (nav, footer, favicon)
+  logo-libro.svg      Variante con libro (cabecera de El Libro)
+  og-image.png        Imagen para compartir (1200×630)
   apple-touch-icon.png
 LICENSE
 ```
 
-Sin build step, sin backend, sin dependencias: se despliega tal cual en
-GitHub Pages. El único script externo es el de los embeds de Payhip
-(cargado una sola vez, con `defer`). Los efectos son JS vanilla y
-respetan `prefers-reduced-motion`; sin JS la página se ve completa.
+## Editar y construir
+
+Los `.html` de la raíz **no se editan a mano**: se generan desde `src/`.
+
+1. Edita el contenido en `src/pages/`, o el nav/footer en `src/partials/`,
+   o la plantilla en `src/layout.html`.
+2. Corre `node build.js` (Node ≥ 14, sin `npm install` — cero dependencias).
+3. Commitea todo, incluidos los `.html` regenerados.
+
+GitHub Pages sirve los `.html` de la raíz tal cual: no hay build en CI,
+ni backend, ni CMS. El script de Payhip se incluye solo en las páginas
+con embed (`libro.html`, `muestra.html`), una única vez por página.
 
 ## Cómo desplegar en GitHub Pages
 
-1. Sube este repositorio a GitHub (rama `main`).
-2. En GitHub: **Settings → Pages**.
-3. En **Source**, elige **Deploy from a branch**.
-4. En **Branch**, selecciona `main` y la carpeta `/ (root)`. Guarda.
-5. Espera 1-2 minutos; la página quedará en
-   `https://TU-USUARIO.github.io/El-Pinguino-Moderno/`.
+1. Push a la rama `main`.
+2. En GitHub: **Settings → Pages → Deploy from a branch → `main` / root**.
+3. La página queda en `https://ccutsb.github.io/El-Pinguino-Moderno/`.
 
 ## Pendientes para el autor
 
-- **Capturas del interior**: en `index.html`, sección `#vista-previa`,
-  reemplazar los tres bloques marcados con
-  `<!-- reemplazar con captura de página X -->` por `<img>` reales.
-- **Portada del libro**: en la misma sección hay una portada provisional
-  dibujada en CSS (`.book-cover`); reemplazarla por la imagen real de la
-  portada (conserva su propia paleta — es imagen de producto).
-- **Instagram**: en el pie de página hay un enlace comentado; descomentar
-  y poner el usuario real.
-- **Analítica (opcional)**: en el `<head>` hay un snippet de Plausible
-  comentado; descomentar y ajustar `data-domain` si se quiere usar.
-- **Logos originales**: los SVG de `assets/` son trazados vectoriales del
-  isotipo. Si se prefieren los PNG originales, basta con reemplazar los
-  archivos manteniendo los mismos nombres (o actualizar los `src` en
-  `index.html`).
+- **Logos definitivos**: los SVG de `assets/` son trazados vectoriales del
+  isotipo. Para usar los archivos originales exactos, reemplazar
+  `assets/logo.svg` y `assets/logo-libro.svg` (o subir los PNG y actualizar
+  los `src` en `src/partials/` y `src/pages/`), y regenerar favicon/og-image.
+- **Portada real del libro**: en `src/pages/libro.html`, reemplazar el
+  bloque `.book-cover` (marcado con comentario) por la imagen real.
+- **Capturas del interior**: mismos marcadores
+  `<!-- reemplazar con captura de página X -->` en `src/pages/libro.html`.
+- **Instagram**: enlace comentado en `src/partials/footer.html`.
+- **Analítica (opcional)**: snippet de Plausible comentado en
+  `src/layout.html`.
+
+Tras cualquiera de estos cambios: `node build.js` y commit.

@@ -1,0 +1,106 @@
+<!--meta {
+  "page": "inicio",
+  "title": "El Pingüino Moderno — Linux moderno en español, desde cero",
+  "desc": "El Pingüino Moderno es un proyecto educativo en español sobre Linux moderno: acercar un sistema robusto y gratuito a cualquier persona hispanohablante con curiosidad, desde Chile para toda Latinoamérica.",
+  "payhip": false
+} -->
+<!-- ============ APERTURA (sin CTA de compra) ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <img class="hero-logo" src="assets/logo.svg" alt="Isotipo de El Pingüino Moderno: un pingüino con un símbolo de terminal en el vientre" width="512" height="512">
+    <h1 class="wordmark">El Pingüino<br><span class="grad">Moderno</span><span class="cursor" aria-hidden="true">_</span></h1>
+    <p class="hero-sub">// linux moderno, en español, desde cero</p>
+  </div>
+  <a class="scroll-hint" href="#idea" aria-label="Bajar a la primera sección">▼</a>
+</section>
+
+<section class="section" id="idea">
+  <div class="reveal">
+    <p class="kicker">// la idea</p>
+    <h2>Por qué existe esto</h2>
+    <div class="prose">
+      <p>
+        Arch Linux tiene fama merecida de ser potente y confiable, pero
+        también de ser territorio casi exclusivo de quien ya sabe inglés
+        técnico y tiene tiempo para pelearse con la documentación. Omarchy
+        cambió la parte técnica —hizo que Arch funcionara bien desde el
+        primer arranque—, pero la barrera del idioma seguía intacta: casi
+        todo lo bueno sobre Omarchy está en inglés.
+      </p>
+      <p>
+        El Pingüino Moderno nace de una idea simple: un sistema operativo
+        robusto y gratuito no debería estar reservado para quien ya sabe
+        inglés o ya es programador. La meta es acercar Linux moderno a
+        cualquier persona hispanohablante con curiosidad —sin importar su
+        nivel técnico ni su situación económica—, y aportar desde Chile a
+        que el software libre se use más en nuestro país y en el resto de
+        Latinoamérica.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EL PROBLEMA + TIP REAL Y GRATUITO ============ -->
+<section class="section" id="problema">
+  <div class="reveal">
+    <p class="kicker">// el problema</p>
+    <h2>Casi todo asume que ya sabes</h2>
+    <div class="prose">
+      <p>
+        La mayoría de los recursos sobre Arch y Omarchy dan por hecho que
+        ya usas la terminal con soltura, que ya entiendes cómo está armado
+        Linux por dentro y que lees inglés técnico sin esfuerzo. Eso deja
+        afuera a mucha gente con curiosidad real.
+      </p>
+    </div>
+  </div>
+
+  <div class="tip reveal">
+    <h3 class="tip-title">Un tip real, gratis</h3>
+    <div class="prose">
+      <p>
+        Un bug real que casi nadie documenta: si tu teclado en español
+        «a veces» deja de escribir tildes y eñes correctamente después de
+        cambiar de tema o actualizar Omarchy, no es tu instalación — es un
+        comportamiento conocido del sistema. Y hay algo más raro todavía:
+        el teclado de la consola de texto y el del escritorio gráfico usan
+        nombres distintos. Corre esto ahora mismo:
+      </p>
+    </div>
+
+    <div class="terminal" id="tip-terminal">
+      <div class="term-bar">
+        <i></i><i></i><i></i>
+        <span class="term-title">cristian@arch: ~</span>
+      </div>
+      <div class="term-screen">
+        <div class="term-line term-prompt"><span class="p">$</span>&nbsp;<span class="typed">localectl status</span><span class="term-cursor" aria-hidden="true"></span></div>
+        <div class="term-out">
+          <div class="term-line">System Locale: <span class="val">LANG=es_CL.UTF-8</span></div>
+          <div class="term-line">    VC Keymap: <span class="hl">la-latin1</span></div>
+          <div class="term-line">   X11 Layout: <span class="hl">latam</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        Si ves <code>VC Keymap: la-latin1</code> y <code>X11 Layout:
+        latam</code>, no es un error — son dos capas separadas que casi
+        ningún tutorial explica.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRANSICIÓN SUAVE HACIA EL LIBRO ============ -->
+<section class="section" id="continua">
+  <div class="next-card reveal">
+    <p class="prose-solo">
+      Tips como este fueron llenando un archivo de apuntes que terminó
+      convertido en un libro. Si esto te hizo sentido, ahí sigue la
+      historia.
+    </p>
+    <a class="next-link" href="libro.html">Conocer el libro →</a>
+  </div>
+</section>
