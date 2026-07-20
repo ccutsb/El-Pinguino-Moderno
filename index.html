@@ -9,42 +9,56 @@
   <!-- Open Graph / redes sociales -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="El Pingüino Moderno — Linux moderno en español, desde cero">
-  <meta property="og:description" content="Una guía en español para dominar un sistema Linux moderno de forma profesional, desde cero. PDF y EPUB sin DRM, con actualizaciones gratis.">
+  <meta property="og:description" content="Una guía en español para dominar un sistema Linux moderno de forma profesional, desde cero. PDF sin DRM, con actualizaciones gratis.">
   <meta property="og:url" content="https://ccutsb.github.io/El-Pinguino-Moderno/">
   <meta property="og:image" content="https://ccutsb.github.io/El-Pinguino-Moderno/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Tipografía de titulares (geométrica, coherente con el isotipo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/styles.css">
 
   <!-- Analítica opcional (Plausible, sin cookies). Descomentar y ajustar el dominio cuando el sitio esté publicado:
-  <script defer data-domain="TU-USUARIO.github.io/El-Pinguino-Moderno" src="https://plausible.io/js/script.js"></script>
+  <script defer data-domain="ccutsb.github.io/El-Pinguino-Moderno" src="https://plausible.io/js/script.js"></script>
   -->
 </head>
 <body>
 
   <!-- ============ 1. HERO ============ -->
   <header class="hero">
-    <img class="hero-logo" src="assets/logo-libro.svg" alt="Isotipo de El Pingüino Moderno: un pingüino con un símbolo de terminal en el vientre y un libro bajo el ala" width="512" height="512">
-    <h1 class="wordmark">El Pingüino <span class="accent">Moderno</span></h1>
-    <p class="hero-tagline">
-      Presenta su primer libro: una guía en español para dominar un sistema
-      Linux moderno de forma profesional, desde cero y sin dar nada por sabido.
-      Una guía independiente sobre Omarchy, el escritorio basado en Arch Linux.
-    </p>
-    <a class="cta" href="#comprar">Quiero el libro</a>
-    <a class="cta-secondary" href="#muestra">o lee los primeros 3 capítulos gratis</a>
+    <div class="hero-inner">
+      <p class="hero-badge">Lanzamiento · primer libro de la serie</p>
+      <img class="hero-logo" src="assets/logo-libro.svg" alt="Isotipo de El Pingüino Moderno: un pingüino con un símbolo de terminal en el vientre y un libro bajo el ala" width="512" height="512">
+      <h1 class="wordmark">El Pingüino<br><span class="accent">Moderno</span><span class="cursor" aria-hidden="true">_</span></h1>
+      <p class="hero-tagline">
+        Presenta su primer libro: una guía en español para dominar un sistema
+        Linux moderno de forma profesional, desde cero y sin dar nada por sabido.
+        Una guía independiente sobre Omarchy, el escritorio basado en Arch Linux.
+      </p>
+      <div class="hero-actions">
+        <a class="cta" href="#comprar">Quiero el libro</a>
+        <a class="cta-secondary" href="#muestra">Lee 3 capítulos gratis</a>
+      </div>
+    </div>
   </header>
 
   <main>
 
     <!-- ============ 2. POR QUÉ ESTE LIBRO ============ -->
     <section class="section" id="por-que">
+      <p class="kicker">// el porqué</p>
       <h2>Por qué este libro</h2>
       <div class="cards">
         <article class="card">
-          <div class="card-icon" aria-hidden="true">01</div>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg>
+          </div>
           <h3>Es pionero</h3>
           <p>
             No existe otro libro con este enfoque en español. Si quieres
@@ -53,7 +67,9 @@
           </p>
         </article>
         <article class="card">
-          <div class="card-icon" aria-hidden="true">02</div>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/><path d="M9.5 19h5"/><path d="M10.5 22h3"/></svg>
+          </div>
           <h3>Concepto antes que comando</h3>
           <p>
             Cada herramienta se explica por qué existe y cuándo conviene usarla,
@@ -62,7 +78,9 @@
           </p>
         </article>
         <article class="card">
-          <div class="card-icon" aria-hidden="true">03</div>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+          </div>
           <h3>Manual vivo</h3>
           <p>
             El libro se actualiza cuando el sistema que enseña cambia, y esas
@@ -75,22 +93,56 @@
 
     <!-- ============ 3. VISTA PREVIA DEL INTERIOR ============ -->
     <section class="section" id="vista-previa">
+      <p class="kicker">// interior</p>
       <h2>Un vistazo al interior</h2>
       <p class="section-intro">Así se ve el libro por dentro: explicaciones claras, terminal real y cero relleno.</p>
       <div class="previews">
         <!-- reemplazar con captura de página X -->
-        <figure class="preview-placeholder">
-          <div class="preview-frame"><span>Captura de página<br>próximamente</span></div>
+        <figure class="preview-card">
+          <div class="mock" aria-hidden="true">
+            <div class="mock-page">
+              <span class="skel skel-title"></span>
+              <span class="skel w90"></span>
+              <span class="skel w100"></span>
+              <span class="skel w75"></span>
+              <span class="skel-gap"></span>
+              <span class="skel skel-sub"></span>
+              <span class="skel w100"></span>
+              <span class="skel w85"></span>
+              <span class="skel w60"></span>
+            </div>
+          </div>
           <figcaption>Instalación paso a paso</figcaption>
         </figure>
         <!-- reemplazar con captura de página X -->
-        <figure class="preview-placeholder">
-          <div class="preview-frame"><span>Captura de página<br>próximamente</span></div>
+        <figure class="preview-card">
+          <div class="mock" aria-hidden="true">
+            <div class="mock-map">
+              <div class="map-node root">/</div>
+              <div class="map-row">
+                <div class="map-node">home</div>
+                <div class="map-node accent">etc</div>
+                <div class="map-node">usr</div>
+              </div>
+              <div class="map-row">
+                <div class="map-node small">~/proyectos</div>
+                <div class="map-node small">~/.config</div>
+              </div>
+            </div>
+          </div>
           <figcaption>Mapa mental del sistema</figcaption>
         </figure>
         <!-- reemplazar con captura de página X -->
-        <figure class="preview-placeholder">
-          <div class="preview-frame"><span>Captura de página<br>próximamente</span></div>
+        <figure class="preview-card">
+          <div class="mock" aria-hidden="true">
+            <div class="mock-terminal">
+              <div class="term-bar"><i></i><i></i><i></i></div>
+              <pre class="term-body"><span class="p">$</span> sudo pacman -Syu
+<span class="c">:: sincronizando bases de datos…</span>
+<span class="p">$</span> systemctl status
+<span class="ok">● activo (running)</span></pre>
+            </div>
+          </div>
           <figcaption>La terminal, sin miedo</figcaption>
         </figure>
       </div>
@@ -98,6 +150,7 @@
 
     <!-- ============ 4. MUESTRA GRATUITA ============ -->
     <section class="section" id="muestra">
+      <p class="kicker">// gratis</p>
       <h2>Lee los primeros 3 capítulos gratis</h2>
       <p class="section-intro">
         Instalación completa, mapa mental del sistema y organización de
@@ -110,24 +163,28 @@
     </section>
 
     <!-- ============ 5. PRECIO Y CUPÓN DE LANZAMIENTO ============ -->
-    <section class="section" id="comprar">
-      <h2>Consigue el libro completo</h2>
-      <p class="section-intro">
-        PDF y EPUB sin DRM, con todas las actualizaciones futuras incluidas.
-        El precio base aparece en la ficha de compra.
-      </p>
-      <div class="coupon" role="note">
-        <p class="coupon-label">Cupón de lanzamiento</p>
-        <p class="coupon-code">LANZAMIENTO</p>
-        <p class="coupon-detail">33% de descuento al aplicarlo en el pago, por tiempo limitado.</p>
-      </div>
-      <div class="embed-wrap">
-        <div class="payhip-embed-page" data-key="cjadW"></div>
+    <section class="section section-buy" id="comprar">
+      <div class="buy-panel">
+        <p class="kicker">// consíguelo</p>
+        <h2>Consigue el libro completo</h2>
+        <p class="section-intro">
+          PDF sin DRM, con todas las actualizaciones futuras incluidas.
+          El precio base aparece en la ficha de compra.
+        </p>
+        <div class="coupon" role="note">
+          <p class="coupon-label">Cupón de lanzamiento</p>
+          <p class="coupon-code">LANZAMIENTO</p>
+          <p class="coupon-detail">33% de descuento al aplicarlo en el pago, por tiempo limitado.</p>
+        </div>
+        <div class="embed-wrap">
+          <div class="payhip-embed-page" data-key="cjadW"></div>
+        </div>
       </div>
     </section>
 
     <!-- ============ 6. FAQ ============ -->
     <section class="section" id="faq">
+      <p class="kicker">// dudas</p>
       <h2>Preguntas frecuentes</h2>
       <div class="faq-list">
         <details open>
@@ -140,7 +197,7 @@
         </details>
         <details>
           <summary>¿En qué formatos llega?</summary>
-          <p>PDF y EPUB, sin DRM, tuyos para siempre.</p>
+          <p>PDF, sin DRM, tuyo para siempre.</p>
         </details>
         <details>
           <summary>¿Qué significa «manual vivo»?</summary>
@@ -155,12 +212,15 @@
 
     <!-- ============ 7. SOBRE EL AUTOR ============ -->
     <section class="section" id="autor">
+      <p class="kicker">// quién escribe</p>
       <h2>Sobre el autor</h2>
-      <p class="author-bio">
-        Cristian Cortés estudia Ingeniería en Informática y escribió el libro
-        que le habría gustado tener al llegar a Arch: sin nada dado por sabido
-        y en español. Mantiene la guía al día con cada versión del sistema.
-      </p>
+      <div class="author-card">
+        <p class="author-bio">
+          Cristian Cortés estudia Ingeniería en Informática y escribió el libro
+          que le habría gustado tener al llegar a Arch: sin nada dado por sabido
+          y en español. Mantiene la guía al día con cada versión del sistema.
+        </p>
+      </div>
     </section>
 
   </main>
@@ -184,6 +244,28 @@
 
   <!-- Payhip: un único script para ambos embeds -->
   <script type="text/javascript" src="https://payhip.com/embed-page.js?v=24u68985" defer></script>
+
+  <!-- Respaldo: si el script de Payhip no carga (bloqueadores, red), se muestra
+       un enlace directo a la ficha del producto en vez de un hueco vacío. -->
+  <script>
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        document.querySelectorAll('.payhip-embed-page').forEach(function (div) {
+          if (div.childElementCount === 0) {
+            var a = document.createElement('a');
+            a.className = 'payhip-fallback';
+            a.href = 'https://payhip.com/b/' + div.dataset.key;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = div.dataset.key === 'cjadW'
+              ? 'Comprar el libro en Payhip →'
+              : 'Descargar la muestra gratis en Payhip →';
+            div.appendChild(a);
+          }
+        });
+      }, 4000);
+    });
+  </script>
 
 </body>
 </html>
