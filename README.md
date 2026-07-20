@@ -20,8 +20,9 @@ src/
 css/styles.css        Estilos (mobile-first, paleta violeta/cian/esmeralda)
 js/main.js            Menú móvil, tipeo de terminal, reveals, respaldo Payhip
 assets/
-  logo.svg            Isotipo estándar (nav, footer, favicon)
-  logo-libro.svg      Variante con libro (cabecera de El Libro)
+  logo.png / logoconlibro.png   Originales subidos por el autor (1254px)
+  logo-web.png / logo-libro-web.png   Derivados web (fondo transparente)
+  favicon.png
   og-image.png        Imagen para compartir (1200×630)
   apple-touch-icon.png
 LICENSE
@@ -48,10 +49,6 @@ con embed (`libro.html`, `muestra.html`), una única vez por página.
 
 ## Pendientes para el autor
 
-- **Logos definitivos**: los SVG de `assets/` son trazados vectoriales del
-  isotipo. Para usar los archivos originales exactos, reemplazar
-  `assets/logo.svg` y `assets/logo-libro.svg` (o subir los PNG y actualizar
-  los `src` en `src/partials/` y `src/pages/`), y regenerar favicon/og-image.
 - **Portada real del libro**: en `src/pages/libro.html`, reemplazar el
   bloque `.book-cover` (marcado con comentario) por la imagen real.
 - **Capturas del interior**: mismos marcadores
