@@ -1,0 +1,323 @@
+/* El Pingüino Moderno — hoja de estilos
+   Mobile-first. Paleta derivada del isotipo:
+   negro casi puro, blanco hueso y naranja vívido. */
+
+:root {
+  --bg: #0a0a0a;
+  --bg-raised: #141414;
+  --border: #262626;
+  --text: #f4f4f2;
+  --text-dim: #a3a3a3;
+  --accent: #F97316;
+  --accent-soft: rgba(249, 115, 22, 0.12);
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* ============ Hero ============ */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3.5rem 1.5rem 4rem;
+  min-height: 88svh;
+  justify-content: center;
+}
+
+.hero-logo {
+  width: min(72vw, 300px);
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.wordmark {
+  font-size: clamp(2.4rem, 9vw, 4rem);
+  text-transform: none;
+}
+
+.hero-tagline {
+  max-width: 34rem;
+  margin: 1.25rem auto 2rem;
+  color: var(--text-dim);
+  font-size: 1.125rem;
+}
+
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: #0a0a0a;
+  font-weight: 800;
+  font-size: 1.125rem;
+  padding: 0.95rem 2.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(249, 115, 22, 0.35);
+}
+
+.cta-secondary {
+  margin-top: 1rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent);
+}
+
+.cta-secondary:hover {
+  color: var(--text);
+}
+
+/* ============ Secciones ============ */
+
+.section {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.section h2 {
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  margin-bottom: 1rem;
+}
+
+.section-intro {
+  color: var(--text-dim);
+  max-width: 40rem;
+  margin-bottom: 2rem;
+}
+
+/* ---- Por qué este libro ---- */
+
+.cards {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+}
+
+.card-icon {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.card p {
+  color: var(--text-dim);
+}
+
+/* ---- Vista previa ---- */
+
+.previews {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.preview-placeholder {
+  text-align: center;
+}
+
+.preview-frame {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-raised);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.preview-placeholder figcaption {
+  margin-top: 0.6rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* ---- Embeds de Payhip ---- */
+
+.embed-wrap {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  overflow-x: auto;
+}
+
+/* ---- Cupón ---- */
+
+.coupon {
+  border: 2px dashed var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-bottom: 2rem;
+}
+
+.coupon-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.coupon-code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0.35rem 0;
+  user-select: all;
+}
+
+.coupon-detail {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+/* ---- FAQ ---- */
+
+.faq-list details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.faq-list summary {
+  font-weight: 700;
+  cursor: pointer;
+  list-style-position: outside;
+}
+
+.faq-list summary::marker {
+  color: var(--accent);
+}
+
+.faq-list details p {
+  margin-top: 0.75rem;
+  color: var(--text-dim);
+}
+
+/* ---- Autor ---- */
+
+.author-bio {
+  max-width: 40rem;
+  color: var(--text-dim);
+  font-size: 1.125rem;
+}
+
+/* ============ Pie de página ============ */
+
+.footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 3rem 1.5rem 2.5rem;
+}
+
+.footer-logo {
+  width: 96px;
+  margin-bottom: 0.75rem;
+}
+
+.footer-brand {
+  font-weight: 800;
+  font-size: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-instagram {
+  display: inline-block;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.legal {
+  max-width: 44rem;
+  margin: 0 auto 1.25rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.copyright {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+/* ============ Escritorio ============ */
+
+@media (min-width: 720px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .previews {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .section {
+    padding: 4.5rem 2rem;
+  }
+}

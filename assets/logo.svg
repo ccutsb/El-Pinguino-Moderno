@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="El Pingüino Moderno">
+  <!-- Contorno blanco: alas laterales + aro de la cabeza (relleno even-odd) -->
+  <path fill="#F4F4F2" fill-rule="evenodd" d="
+    M168,458
+    C 122,384 114,278 158,200
+    C 142,96 210,54 256,54
+    C 302,54 370,96 354,200
+    C 398,278 390,384 344,458
+    C 338,464 330,460 334,450
+    C 372,378 366,292 328,224
+    C 340,150 320,98 256,98
+    C 192,98 172,150 184,224
+    C 146,292 140,378 178,450
+    C 182,460 174,464 168,458
+    Z"/>
+  <!-- Vientre blanco (huevo) -->
+  <path fill="#F4F4F2" d="
+    M256,224
+    C 202,228 172,300 172,362
+    C 172,434 212,468 256,468
+    C 300,468 340,434 340,362
+    C 340,300 310,228 256,224
+    Z"/>
+  <!-- Patas naranja -->
+  <path fill="#F97316" d="M158,482 L238,482 L198,428 Z"/>
+  <path fill="#F97316" d="M274,482 L354,482 L314,428 Z"/>
+  <!-- Pico naranja -->
+  <path fill="#F97316" d="M228,196 L284,196 L256,238 Z"/>
+  <!-- Símbolo de terminal >_ -->
+  <g stroke="#F97316" stroke-width="15" stroke-linecap="square" fill="none">
+    <path d="M224,314 L256,341 L224,368"/>
+    <path d="M268,368 L308,368"/>
+  </g>
+</svg>
